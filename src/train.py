@@ -100,6 +100,8 @@ def main():
     torch.manual_seed(args.seed)
 
     name = f"{args.model}{'_scratch' if args.scratch else ''}_s{args.seed}"
+    if args.lr != 1e-4:  # other learning rates get their own folder
+        name += f"_lr{args.lr:.0e}"
     out = ROOT / "results" / name
     if (out / "logits.npz").exists() and not args.smoke:
         raise SystemExit(f"{name} is already finished.")
