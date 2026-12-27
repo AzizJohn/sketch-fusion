@@ -1,0 +1,14 @@
+{
+  "model": "maxvit_t",
+  "seed": 0,
+  "epochs": 30,
+  "batch": 16,
+  "effective_batch": 64,
+  "lr": 0.001,
+  "scratch": false,
+  "amp": true,
+  "workers": 4,
+  "smoke": 0,
+  "timm_name": "maxvit_tiny_tf_224.in1k",
+  "params": 30531778
+}

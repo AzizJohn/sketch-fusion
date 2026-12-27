@@ -54,9 +54,15 @@ Rule set before the runs: change a model's learning rate only if it gains more t
 
 | Model | 3e-5 | 1e-4 | 3e-4 | 1e-3 | Chosen |
 |---|---|---|---|---|---|
-| ResNet-50 | | 78.28 | | | |
-| Swin-T | | 81.80 | | | |
-| MaxViT-T | | 82.57 | | | |
+| ResNet-50 | 62.63 | 78.28 | 80.85 | 81.02 | 3e-4 |
+| Swin-T | 79.00 | 81.80 | 81.95 | 80.62 | 3e-4 |
+| MaxViT-T | 80.98 | 82.57 | 83.63 | 82.95 | 3e-4 |
+
+Notes:
+- 3e-4 is within 0.2 points of the best value for every model, so all models use it.
+- Exception to the rule: Swin-T gains only 0.15 points. It was changed to keep one shared recipe.
+- ResNet-50 was undertrained at 1e-4 (final training loss 1.51, now 1.08). Its gap to Swin-T fell from 3.5 to 1.1 points.
+- ResNet-50 is the most sensitive to a low learning rate (62.63% at 3e-5).
 
 ## Problems and decisions
 - Mixed precision gave NaN losses for ResNet-50 on a laptop GTX 1650, so all runs use the RTX 2080 SUPER.

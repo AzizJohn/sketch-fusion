@@ -1,0 +1,14 @@
+{
+  "model": "swin_t",
+  "seed": 0,
+  "epochs": 30,
+  "batch": 16,
+  "effective_batch": 64,
+  "lr": 0.001,
+  "scratch": false,
+  "amp": true,
+  "workers": 4,
+  "smoke": 0,
+  "timm_name": "swin_tiny_patch4_window7_224.ms_in1k",
+  "params": 27711604
+}
