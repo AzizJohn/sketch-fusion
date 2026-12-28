@@ -1,0 +1,4 @@
+system,accuracy,top5,macro_F1
+resnet50 from scratch,74.88,90.50,74.66
+swin_t from scratch,0.40,2.00,0.00
+maxvit_t from scratch,74.22,90.55,73.96

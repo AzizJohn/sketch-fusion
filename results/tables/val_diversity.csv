@@ -1,0 +1,7 @@
+pair,disagree_%,error_correlation,both_wrong_%,one_correct_%
+resnet50 + resnet50,10.7,0.782,16.0,84.0
+resnet50 + swin_t,16.7,0.633,13.2,86.8
+resnet50 + maxvit_t,16.1,0.625,12.4,87.6
+swin_t + swin_t,11.3,0.747,14.5,85.5
+swin_t + maxvit_t,14.2,0.669,12.6,87.4
+maxvit_t + maxvit_t,11.1,0.728,12.8,87.2

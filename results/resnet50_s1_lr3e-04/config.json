@@ -1,0 +1,14 @@
+{
+  "model": "resnet50",
+  "seed": 1,
+  "epochs": 30,
+  "batch": 16,
+  "effective_batch": 64,
+  "lr": 0.0003,
+  "scratch": false,
+  "amp": true,
+  "workers": 4,
+  "smoke": 0,
+  "timm_name": "resnet50.a1_in1k",
+  "params": 24020282
+}
