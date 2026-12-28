@@ -1,0 +1,9 @@
+A,B,A_minus_B,95%_interval,clear
+resnet50 + swin_t (soft),swin_t,+1.12,"[+0.66, +1.57]",yes
+resnet50 + swin_t (soft),resnet50 + resnet50 (soft),+1.31,"[+0.76, +1.92]",yes
+resnet50 + swin_t (soft),swin_t + swin_t (soft),+0.17,"[-0.28, +0.64]",no
+resnet50 + swin_t (soft),maxvit_t,-0.04,"[-0.67, +0.66]",no
+maxvit_t,swin_t,+1.16,"[+0.50, +1.81]",yes
+maxvit_t,resnet50,+2.27,"[+1.53, +3.00]",yes
+maxvit_t + maxvit_t (soft),resnet50 + maxvit_t (soft),+0.34,"[-0.03, +0.68]",no
+maxvit_t + maxvit_t (soft),maxvit_t,+1.15,"[+0.83, +1.48]",yes

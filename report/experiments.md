@@ -64,6 +64,36 @@ Notes:
 - ResNet-50 was undertrained at 1e-4 (final training loss 1.51, now 1.08). Its gap to Swin-T fell from 3.5 to 1.1 points.
 - ResNet-50 is the most sensitive to a low learning rate (62.63% at 3e-5).
 
+## Experiment 3: Final comparison (learning rate 3e-4, 3 seeds)
+Accuracy in %, mean ± std. Ensembles use soft voting. The test set was used only after all decisions were fixed.
+
+| System | Parameters | Validation | Test | Test top-5 |
+|---|---|---|---|---|
+| ResNet-50 | 24.0 M | 80.58 ± 0.32 | 80.52 ± 0.37 | 95.48 |
+| Swin-T | 27.7 M | 81.77 ± 0.24 | 81.64 ± 0.16 | 95.03 |
+| MaxViT-T | 30.5 M | 83.48 ± 0.25 | 82.80 ± 0.48 | 95.38 |
+| ResNet-50 + ResNet-50 | 48.0 M | 81.27 ± 0.20 | 81.45 ± 0.11 | 95.93 |
+| Swin-T + Swin-T | 55.4 M | 82.42 ± 0.29 | 82.59 ± 0.15 | 95.57 |
+| MaxViT-T + MaxViT-T | 61.1 M | 84.54 ± 0.25 | 83.95 ± 0.11 | 96.23 |
+| ResNet-50 + Swin-T | 51.7 M | 83.21 ± 0.16 | 82.76 ± 0.20 | 96.37 |
+| ResNet-50 + MaxViT-T | 54.6 M | 84.30 ± 0.30 | 83.61 ± 0.21 | 96.65 |
+| Swin-T + MaxViT-T | 58.2 M | 84.17 ± 0.38 | 83.57 ± 0.12 | 96.25 |
+| All three | 82.3 M | 84.45 ± 0.29 | 83.90 ± 0.16 | 96.82 |
+
+Test differences in points, with 95% bootstrap intervals over the images:
+- MaxViT-T vs ResNet-50: +2.27 [+1.53, +3.00]
+- MaxViT-T vs Swin-T: +1.16 [+0.50, +1.81]
+- ResNet-50 + Swin-T vs Swin-T: +1.12 [+0.66, +1.57]
+- ResNet-50 + Swin-T vs ResNet-50 + ResNet-50: +1.31 [+0.76, +1.92]
+- ResNet-50 + Swin-T vs Swin-T + Swin-T: +0.17 [-0.28, +0.64], not clear (validation: +0.78, clear)
+- ResNet-50 + Swin-T vs MaxViT-T: -0.04 [-0.67, +0.66], not clear
+- MaxViT-T + MaxViT-T vs MaxViT-T: +1.15 [+0.83, +1.48]
+- MaxViT-T + MaxViT-T vs ResNet-50 + MaxViT-T: +0.34 [-0.03, +0.68], not clear
+
+Notes:
+- Weighted voting was not better than soft voting on the test set.
+- Lower error correlation goes with a larger gain over the members' average (all 6 pairs).
+
 ## Problems and decisions
 - Mixed precision gave NaN losses for ResNet-50 on a laptop GTX 1650, so all runs use the RTX 2080 SUPER.
 - 48/16/16 was chosen over 56/12/12 for a larger test set and more reliable comparisons.

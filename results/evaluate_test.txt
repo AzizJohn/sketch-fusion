@@ -1,0 +1,45 @@
+Weight of resnet50 in resnet50 + swin_t, per seed: [0.45, 0.4, 0.5]
+Weight of resnet50 in resnet50 + maxvit_t, per seed: [0.5, 0.55, 0.55]
+Weight of swin_t in swin_t + maxvit_t, per seed: [0.5, 0.6, 0.5]
+
+== test_results ==
+system                          params_M  accuracy      top5          macro_F1    
+resnet50                        24.0      80.52 ± 0.37  95.48 ± 0.11  80.30 ± 0.37
+swin_t                          27.7      81.64 ± 0.16  95.03 ± 0.05  81.37 ± 0.16
+maxvit_t                        30.5      82.80 ± 0.48  95.38 ± 0.34  82.59 ± 0.46
+resnet50 + resnet50 (soft)      48.0      81.45 ± 0.11  95.93 ± 0.09  81.25 ± 0.12
+resnet50 + swin_t (soft)        51.7      82.76 ± 0.20  96.37 ± 0.06  82.49 ± 0.18
+resnet50 + swin_t (weighted)    51.7      82.68 ± 0.21  96.37 ± 0.04  82.41 ± 0.19
+resnet50 + maxvit_t (soft)      54.6      83.61 ± 0.21  96.65 ± 0.16  83.41 ± 0.22
+resnet50 + maxvit_t (weighted)  54.6      83.58 ± 0.20  96.58 ± 0.03  83.38 ± 0.21
+swin_t + swin_t (soft)          55.4      82.59 ± 0.15  95.57 ± 0.09  82.32 ± 0.15
+swin_t + maxvit_t (soft)        58.2      83.57 ± 0.12  96.25 ± 0.13  83.36 ± 0.15
+swin_t + maxvit_t (weighted)    58.2      83.53 ± 0.11  96.25 ± 0.13  83.31 ± 0.14
+maxvit_t + maxvit_t (soft)      61.1      83.95 ± 0.11  96.23 ± 0.31  83.76 ± 0.09
+all three (soft)                82.3      83.90 ± 0.16  96.82 ± 0.07  83.68 ± 0.17
+
+== test_scratch ==
+system                 accuracy  top5   macro_F1
+resnet50 from scratch  73.78     90.83  73.45   
+swin_t from scratch    0.40      2.00   0.00    
+maxvit_t from scratch  74.02     90.80  73.63   
+
+== test_diversity ==
+pair                 disagree_%  error_correlation  both_wrong_%  one_correct_%
+resnet50 + resnet50  10.7        0.775              16.0          84.0         
+resnet50 + swin_t    16.0        0.649              13.5          86.5         
+resnet50 + maxvit_t  16.1        0.624              12.7          87.3         
+swin_t + swin_t      10.8        0.766              14.8          85.2         
+swin_t + maxvit_t    13.9        0.678              13.1          86.9         
+maxvit_t + maxvit_t  11.8        0.708              13.0          87.0         
+
+== test_comparisons ==
+A                           B                           A_minus_B  95%_interval    clear
+resnet50 + swin_t (soft)    swin_t                      +1.12      [+0.66, +1.57]  yes  
+resnet50 + swin_t (soft)    resnet50 + resnet50 (soft)  +1.31      [+0.76, +1.92]  yes  
+resnet50 + swin_t (soft)    swin_t + swin_t (soft)      +0.17      [-0.28, +0.64]  no   
+resnet50 + swin_t (soft)    maxvit_t                    -0.04      [-0.67, +0.66]  no   
+maxvit_t                    swin_t                      +1.16      [+0.50, +1.81]  yes  
+maxvit_t                    resnet50                    +2.27      [+1.53, +3.00]  yes  
+maxvit_t + maxvit_t (soft)  resnet50 + maxvit_t (soft)  +0.34      [-0.03, +0.68]  no   
+maxvit_t + maxvit_t (soft)  maxvit_t                    +1.15      [+0.83, +1.48]  yes  
