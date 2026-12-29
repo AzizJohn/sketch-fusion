@@ -115,8 +115,8 @@ def main():
     # Trained without ImageNet weights (1 seed)
     rows = []
     for m in MODELS:
-        if (ROOT / f"results/{m}_scratch_s0{SUFFIX}/logits.npz").exists():
-            r = scores(load(f"{m}_scratch", 0)[0][split], target)
+        if (ROOT / f"results/{m}_scratch_norm_s0{SUFFIX}/logits.npz").exists():
+            r = scores(load(f"{m}_scratch_norm", 0)[0][split], target)
             rows.append({"system": f"{m} from scratch",
                          **dict(zip(("accuracy", "top5", "macro_F1"), (f"{v:.2f}" for v in r)))})
     if rows:

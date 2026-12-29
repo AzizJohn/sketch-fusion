@@ -94,6 +94,37 @@ Notes:
 - Weighted voting was not better than soft voting on the test set.
 - Lower error correlation goes with a larger gain over the members' average (all 6 pairs).
 
+## Experiment 4: Without pretraining (100 epochs, 1 seed, learning rate 3e-4)
+Validation accuracy in %. "Pretrained" is seed 0 with 30 epochs.
+
+| Model | Pretrained | Scratch, ImageNet norm. | Scratch, sketch norm. | Test (sketch norm.) |
+|---|---|---|---|---|
+| ResNet-50 | 80.85 | 74.87 | 74.75 | 73.88 |
+| Swin-T | 81.95 | 0.40 | 59.78 | 61.08 |
+| MaxViT-T | 83.63 | 74.23 | 74.80 | 74.12 |
+
+- Swin-T loses most without pretraining (22.2 points), ResNet-50 least (6.1).
+- Limits: one seed, and the learning rate was not tuned for training from scratch.
+
+## Experiment 5: Inference speed (RTX 2080 SUPER, mixed precision, 224 px)
+Ensemble members run one after the other.
+
+| System | Parameters | ms per image (batch 1) | Images/s (batch 32) |
+|---|---|---|---|
+| ResNet-50 | 24.0 M | 4.7 | 1523 |
+| Swin-T | 27.7 M | 7.8 | 994 |
+| MaxViT-T | 30.5 M | 18.9 | 615 |
+| ResNet-50 + Swin-T | 51.7 M | 12.8 | 601 |
+| ResNet-50 + MaxViT-T | 54.6 M | 23.9 | 437 |
+| MaxViT-T + MaxViT-T | 61.1 M | 38.4 | 307 |
+| All three | 82.3 M | 32.1 | 303 |
+
+## Experiment 6: Most confused classes (MaxViT-T, test set, mean of 3 seeds)
+- 688 of 4,000 test images are wrong per run. The 12 most confused pairs cause 15% of the mistakes.
+- Mistakes out of 32 images: computer monitor / tv 12.7, cup / teacup 11.3, face / head 10.7, barn / house 8.7, beer-mug / mug 8.7
+
 ## Problems and decisions
 - Mixed precision gave NaN losses for ResNet-50 on a laptop GTX 1650, so all runs use the RTX 2080 SUPER.
 - 48/16/16 was chosen over 56/12/12 for a larger test set and more reliable comparisons.
+- Swin-T from scratch stayed at chance level (0.40%) with learning rate 3e-4. A second run with 1e-4 showed the same behaviour for 36 epochs and was stopped.
+- Likely cause: ImageNet normalisation makes the mostly white sketches look almost identical to a model without BatchNorm. All from-scratch runs were repeated with the mean and standard deviation of the sketches.

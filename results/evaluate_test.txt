@@ -20,9 +20,9 @@ all three (soft)                82.3      83.90 ± 0.16  96.82 ± 0.07  83.68 ±
 
 == test_scratch ==
 system                 accuracy  top5   macro_F1
-resnet50 from scratch  73.78     90.83  73.45   
-swin_t from scratch    0.40      2.00   0.00    
-maxvit_t from scratch  74.02     90.80  73.63   
+resnet50 from scratch  73.88     91.22  73.64   
+swin_t from scratch    61.08     82.45  60.32   
+maxvit_t from scratch  74.12     90.92  73.84   
 
 == test_diversity ==
 pair                 disagree_%  error_correlation  both_wrong_%  one_correct_%

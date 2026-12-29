@@ -39,8 +39,17 @@ class Sketches(Dataset):
         return self.transform(img), label
 
 
+def sketch_stats():
+    """Mean and standard deviation of the pixels, from every 10th training image."""
+    rows = Sketches("train", None).rows[::10]
+    pixels = np.stack([np.asarray(Image.open(ROOT / "data/png256" / path)) for path, _ in rows])
+    return [float(pixels.mean() / 255)] * 3, [float(pixels.std() / 255)] * 3
+
+
 def make_loaders(cfg, args):
-    to_tensor = [T.ToTensor(), T.Normalize(cfg["mean"], cfg["std"])]
+    mean, std = sketch_stats() if args.norm == "sketch" else (cfg["mean"], cfg["std"])
+    print("Normalisation:", args.norm, [round(v, 3) for v in (*mean, *std)])
+    to_tensor = [T.ToTensor(), T.Normalize(mean, std)]
     train_tf = T.Compose([
         T.RandomHorizontalFlip(),
         T.RandomAffine(degrees=15, scale=(0.9, 1.1), fill=255,
@@ -86,6 +95,8 @@ def main():
     p.add_argument("--effective-batch", type=int, default=64, help="images per weight update")
     p.add_argument("--lr", type=float, default=1e-4)
     p.add_argument("--scratch", action="store_true", help="no pretrained weights")
+    p.add_argument("--norm", choices=("imagenet", "sketch"), default="imagenet",
+                   help="pixel normalisation; use sketch together with --scratch")
     p.add_argument("--amp", action="store_true", help="mixed precision (float16)")
     p.add_argument("--workers", type=int, default=4)
     p.add_argument("--smoke", type=int, default=0, help="speed/memory test on N images")
@@ -99,7 +110,8 @@ def main():
     torch.backends.cudnn.benchmark = True
     torch.manual_seed(args.seed)
 
-    name = f"{args.model}{'_scratch' if args.scratch else ''}_s{args.seed}"
+    name = f"{args.model}{'_scratch' if args.scratch else ''}"
+    name += f"{'_norm' if args.norm == 'sketch' else ''}_s{args.seed}"
     if args.lr != 1e-4:  # other learning rates get their own folder
         name += f"_lr{args.lr:.0e}"
     out = ROOT / "results" / name
